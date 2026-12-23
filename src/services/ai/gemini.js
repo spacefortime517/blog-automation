@@ -37,6 +37,9 @@ export class GeminiProvider extends AIProvider {
           // Rate limited → rotate key
           const is429 = status === 429 || msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED");
           if (is429) {
+            // Google's text says which quota ran out (per minute, per day, or
+            // the separate one for Google Search), so keep it in the log.
+            logger.warn(`Gemini quota error: ${msg.replace(/\s+/g, " ").substring(0, 400)}`);
             // rotate() now waits out the per-minute limit when every key is
             // cooling, so this can block for up to a minute rather than
             // failing straight through.
@@ -104,16 +107,31 @@ Each object must have:
 
 Respond with ONLY the JSON array, no markdown fences, no explanation.`;
 
-    const result = await this._callWithRotation(async (ai) => {
-      const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
-        config: {
-          tools: [{ googleSearch: {} }],
-        },
+    let result;
+    try {
+      result = await this._callWithRotation(async (ai) => {
+        const response = await ai.models.generateContent({
+          model: "gemini-2.5-flash",
+          contents: prompt,
+          config: {
+            tools: [{ googleSearch: {} }],
+          },
+        });
+        return response.text;
       });
-      return response.text;
-    });
+    } catch (error) {
+      if (error.message !== "All Gemini API keys exhausted") throw error;
+      // Google Search has its own, smaller quota. Most topics are evergreen, so
+      // carry on without it, but allow no news that nothing has verified.
+      logger.warn("Google Search quota exhausted — choosing an evergreen topic without it");
+      result = await this._callWithRotation(async (ai) => {
+        const response = await ai.models.generateContent({
+          model: "gemini-2.5-flash",
+          contents: `${prompt}\n\nYou have no web search for this request. Suggest only GUIDE, DESTINATION and SEASONAL topics. Do NOT suggest TOPICAL ones, and leave every "sources" array empty.`,
+        });
+        return response.text;
+      });
+    }
 
     return this._parseJSON(result);
   }
