@@ -145,11 +145,14 @@ ABOUT SPACE 4 TIME (the only facts you may use when mentioning the company):
 - Household removals between the UK and mainland Europe, in both directions
 - Dedicated vans: Luton van (20 m³ / 1,000 kg) and Mega van (38 m³ / 3,000 kg) — the whole van is yours
 - Shared transport (part load): you pay for the space you use, sharing the van with other moves — cheaper, slightly less flexible on dates
-- Professional packing services and packing materials, plus dismantling and reassembling furniture
+- The base price covers the van and ONE driver, who helps with loading and unloading at ground-floor level
+- Optional extras at additional cost, depending on the job: packing and packing materials, extra helpers for heavy lifting or upper floors, dismantling and reassembling furniture
 - Storage
 - Help with customs paperwork for international moves, including Transfer of Residence (ToR) applications for moves into the UK
 - Free online volume calculator to estimate how much space a move needs
 - Free quotes, and the website is available in 12 languages
+NEVER write or suggest that packing, heavy lifting or extra helpers are included in the price of a removal, neither for Space 4 Time nor for removal companies in general. Say they are available at additional cost.
+TRANSIT TIMES after collection, depending on the location: UK–France 1-3 days, UK–Spain 2-4 days, UK–Germany 2-4 days, in both directions. For any other country write that the delivery time depends on the location and is confirmed with the quote. NEVER write that a move, shared transport or a part load takes weeks. (Paperwork such as ToR can take weeks; that is a different thing.)
 Do NOT claim anything beyond this list — no vehicle tracking, no insurance products, no shipping by sea or air, no office/commercial relocations.
 
 Topic: ${topic.title}
@@ -186,7 +189,7 @@ Requirements:
   - Warm, plain and practical. Write for a person, not a business. No jargon.
   - Be concrete: real numbers, real timelines, real document names. "Apply for ToR at least 3 weeks ahead" beats "apply early".
   - Acknowledge the stressful parts honestly rather than pretending a move is effortless.
-  - For DESTINATION guides, cover what someone actually needs: typical costs, paperwork and residency basics, neighbourhoods or regions, how long the move takes from the UK, and one or two things people usually get wrong.
+  - For DESTINATION guides, cover what someone actually needs: typical costs, paperwork and residency basics, neighbourhoods or regions, how long the move takes from the UK (only as given under TRANSIT TIMES), and one or two things people usually get wrong.
   - Never state customs or immigration rules as guaranteed — say they change and should be checked, and point to the official source where one exists (for example gov.uk for ToR).
 
   MENTIONING SPACE 4 TIME:
