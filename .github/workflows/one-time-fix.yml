@@ -1,0 +1,27 @@
+name: One-time article correction
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check only, change nothing"
+        type: boolean
+        default: true
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --omit=optional
+      - run: node one-time/fix-articles.mjs
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
+          ACCESS_TOKEN_SECRET: ${{ secrets.ACCESS_TOKEN_SECRET }}
+          ADMIN_USER_ID: ${{ secrets.ADMIN_USER_ID }}
+          DRY_RUN: ${{ inputs.dry_run }}
